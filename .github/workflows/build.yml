@@ -7,9 +7,13 @@ on:
 
 jobs:
   ios:
-    name: IPA iOS (unsigned)
-    runs-on: macos-26
+    name: IPA iOS (unsigned) (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-26, macos-latest]
     steps:
       - uses: actions/checkout@v4
       - name: Ekstrak proyek bila diunggah sebagai zip
@@ -67,7 +71,7 @@ jobs:
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: ghostai-ipa-unsigned
+          name: ghostai-ipa-unsigned-${{ matrix.runner }}
           path: "**/GhostAI-unsigned.ipa"
           if-no-files-found: error
           retention-days: 30
